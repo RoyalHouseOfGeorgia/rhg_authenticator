@@ -195,7 +195,7 @@ initVerifyPage(): Promise<void>
 
 Client-side verification page logic. Parses URL parameters (`?p=<payload>&s=<signature>`), fetches the key registry and revocation list, runs cryptographic verification, and renders the result into the DOM. All text is set via `textContent` (never `innerHTML`) to prevent XSS. Registry URL is absolute only on `verify.royalhouseofgeorgia.ge`; relative path everywhere else.
 
-If a result's text or meaning changes, also update [OVERVIEW.md](OVERVIEW.md#4-verifying-a-diploma) and its screenshots in `docs/overview/` in the same pull request.
+If a result's text or meaning changes, also update [OVERVIEW.md](OVERVIEW.md#what-the-result-means) and its screenshots in `docs/overview/` in the same pull request.
 
 ### Building the Verification Page
 

@@ -331,7 +331,7 @@ python3 scripts/rhg_revocation_hash.py '<verification URL>'
 
 ## Documentation
 
-- **[OVERVIEW.md](OVERVIEW.md)**: non-technical overview of what the system does, how verification works, what cannot be faked, and privacy
+- **[OVERVIEW.md](OVERVIEW.md)**: non-technical guide to checking a diploma, what each result means, privacy, and how the issuing office signs and withdraws credentials
 - **README.md** (this file): installing and using the apps
 - **[go/README.md](go/README.md)**: the Go core's package layout, building the C library, and YubiKey setup
 - **[macos/README.md](macos/README.md)**: layout, build and test of the Mac app
