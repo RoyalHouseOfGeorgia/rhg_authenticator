@@ -331,14 +331,14 @@ python3 scripts/rhg_revocation_hash.py '<verification URL>'
 
 ## Documentation
 
-- **[Royal House of Georgia — Digital Authenticator](Royal%20House%20of%20Georgia%20-%20Digital%20Authenticator.pdf)** — Non-technical overview: what the system does, how verification works, threat model, privacy
-- **README.md** (this file) — Install the apps and use them
-- **[go/README.md](go/README.md)** — Go core: package layout, building the C library, YubiKey setup
-- **[macos/README.md](macos/README.md)** — Mac app: layout, build and test
-- **[windows/README.md](windows/README.md)** — Windows app: layout, build and test
-- **[DEVELOPER.md](DEVELOPER.md)** — Developer guide: TypeScript library, CI jobs, where feature logic goes, release signing, app icon
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** — System design, security model, data flows, how the native apps use the Go core
-- **[CHANGELOG.md](CHANGELOG.md)** — Release history
+- **[OVERVIEW.md](OVERVIEW.md)**: non-technical guide to checking a diploma, what each result means, privacy, and how the issuing office signs and withdraws credentials
+- **README.md** (this file): installing and using the apps
+- **[go/README.md](go/README.md)**: the Go core's package layout, building the C library, and YubiKey setup
+- **[macos/README.md](macos/README.md)**: layout, build and test of the Mac app
+- **[windows/README.md](windows/README.md)**: layout, build and test of the Windows app
+- **[DEVELOPER.md](DEVELOPER.md)**: developer guide to the TypeScript library, CI jobs, where feature logic goes, release signing and the app icon
+- **[ARCHITECTURE.md](ARCHITECTURE.md)**: system design, security model, data flows, and how the native apps use the Go core
+- **[CHANGELOG.md](CHANGELOG.md)**: release history
 
 ## Binary Integrity
 

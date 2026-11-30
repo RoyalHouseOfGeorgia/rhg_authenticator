@@ -195,6 +195,8 @@ initVerifyPage(): Promise<void>
 
 Client-side verification page logic. Parses URL parameters (`?p=<payload>&s=<signature>`), fetches the key registry and revocation list, runs cryptographic verification, and renders the result into the DOM. All text is set via `textContent` (never `innerHTML`) to prevent XSS. Registry URL is absolute only on `verify.royalhouseofgeorgia.ge`; relative path everywhere else.
 
+If a result's text or meaning changes, also update [OVERVIEW.md](OVERVIEW.md#what-the-result-means) and its screenshots in `docs/overview/` in the same pull request.
+
 ### Building the Verification Page
 
 ```bash
@@ -269,12 +271,13 @@ byte-identical: `TestCrossLanguageVectors` (Go) and the vitest
 
 All feature logic and user-facing error text live in the Go core; the Mac and Windows apps hold no rules of their own, only presentation. A new feature goes, in order:
 
-1. **`go/service`** — a method on `App` with its rules and messages, tested in Go.
-2. **`go/service/rpc/methods.go`** — expose it in `methodTable()`, and add its params type to `contractParamTypes` in `go/service/rpc/contract_test.go`.
-3. **Contract** — regenerate the golden files from `go/`: `go test ./service/rpc -run TestContract -update` (see [Contract golden files](#contract-golden-files)).
-4. **Bridges** — the Swift types in `macos/Sources/RHGBridge/` (`Bridge.swift`'s `RPCMethod`, `Params.swift`, `Results.swift`) and the .NET ones in `windows/src/RhgAuthenticator.Bridge/` (`RpcMethod.cs`, `Params.cs`, `Results.cs`, `BridgeJsonContext.cs`).
-5. **Models** — `macos/Sources/RHGModels/` and `windows/src/RhgAuthenticator.ViewModels/`.
-6. **Views** — `macos/Sources/RHGAuthenticator/` (SwiftUI) and `windows/src/RhgAuthenticator.App/` (WPF).
+1. **`go/service`**: a method on `App` with its rules and messages, tested in Go.
+2. **`go/service/rpc/methods.go`**: expose it in `methodTable()`, and add its params type to `contractParamTypes` in `go/service/rpc/contract_test.go`.
+3. **Contract**: regenerate the golden files by running `go test ./service/rpc -run TestContract -update` from `go/` (see [Contract golden files](#contract-golden-files)).
+4. **Bridges**: the Swift types in `macos/Sources/RHGBridge/` (`Bridge.swift`'s `RPCMethod`, `Params.swift`, `Results.swift`) and the .NET ones in `windows/src/RhgAuthenticator.Bridge/` (`RpcMethod.cs`, `Params.cs`, `Results.cs`, `BridgeJsonContext.cs`).
+5. **Models**: `macos/Sources/RHGModels/` and `windows/src/RhgAuthenticator.ViewModels/`.
+6. **Views**: `macos/Sources/RHGAuthenticator/` (SwiftUI) and `windows/src/RhgAuthenticator.App/` (WPF).
+7. **Docs**: user-visible behaviour of the apps or the verification page is described in [README.md](README.md) and, for non-technical readers, in [OVERVIEW.md](OVERVIEW.md); update both in the same pull request.
 
 The layers and the C ABI between them are described in [ARCHITECTURE.md](ARCHITECTURE.md#native-apps-and-the-go-core).
 
